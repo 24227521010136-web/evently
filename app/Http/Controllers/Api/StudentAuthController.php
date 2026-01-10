@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
+use App\Models\Event;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -127,4 +129,5 @@ class StudentAuthController extends Controller
             ], 500);
         }
     }
+   
 }
