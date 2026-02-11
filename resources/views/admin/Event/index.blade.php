@@ -2,29 +2,18 @@
 @section('content')
     <h1>View  Events</h1>
       <div class="card">
-         <!-- Validation Error Message Display  -->
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul class="mb-0">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-
-                        <!-- Success Message from Controller-->
-                        @if (session('success'))
-                            <div class="alert alert-primary alert-dismissible fade show" role="alert">
-                                {{ session('success') }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-
                             <!-- <pre class="mt-5">
                                         {{ print_r(session()->all(), true) }}
                             </pre> -->
-                        @endif
-                <h5 class="card-header">Contextual Classes</h5>
+ 
+                        <div class="row">
+                          <div class="col-6">
+                            <h5 class="card-header mt-2">Event Lists</h5>
+                          </div>
+                          <div class="col-6">
+                            <a href="{{ route('event.create') }}" class="btn btn-primary float-end mt-4 me-4">Create New Event</a>
+                          </div>
+                        </div>
                 <div class="table-responsive text-nowrap">
                   <table class="table">
                     <thead>
@@ -62,28 +51,35 @@
                           <td>{{ $event->mode }}</td>
                           <td>{{ $event->max_participants }}</td>
                           <td>{{ $event->registration_deadline }}</td>
-                          <td><img src="{{ asset('storage/' . $event->banner_image) }}" alt="Banner Image" style="width: 100px; height: auto;"></td>
+                          <td>@if($event->banner_image)<img src="{{ asset('storage/app/public/event_banners/' . $event->banner_image) }}" alt="Banner Image" style="width: 100px; height: auto;">@else<span class="text-muted">No Image</span>@endif</td>
                           <td>{{ $event->is_featured ? 'Yes' : 'No' }}</td>
-                          <td>{{ $event->visibility ? 'Visible' : 'Hidden' }}</td>
-                        </tr>
-                        @endforeach
-                      <tr>
-                        <td>
+                          <td>{{ $event->visibility}}</td>
+                           <td>
                           <div class="dropdown">
                             <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
                               <i class="bx bx-dots-vertical-rounded"></i>
                             </button>
                             <div class="dropdown-menu">
-                              <a class="dropdown-item" href="javascript:void(0);"
-                                ><i class="bx bx-edit-alt me-1"></i> Edit</a
-                              >
-                              <a class="dropdown-item" href="javascript:void(0);"
-                                ><i class="bx bx-trash me-1"></i> Delete</a
-                              >
+                              <form action="{{ route('event.edit',$event->id) }}" method="get">
+                                @csrf
+                                @method('EDIT')
+                                  <button type="submit"  class="dropdown-item" href=""
+                                ><i class="bx bx-edit-alt me-1"></i> Edit</button>
+                              </form>
+                            
+                              <form action="{{ route('event.destroy',$event->id) }}" method="post">
+                                @csrf
+                                @method('DELETE')
+                                <button  type="submit" class="dropdown-item" onclick="return confirm('Are you sure you want to delete this Event?')"
+                                ><i class="bx bx-trash me-1"></i> Delete</button>
+                              </form>
+                              
                             </div>
                           </div>
                         </td>
-                      </tr>
+                        </tr>
+                        @endforeach
+                     
                       
                     </tbody>
                   </table>

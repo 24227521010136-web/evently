@@ -40,8 +40,8 @@ class StudentAuthController extends Controller
             // Create student record
             $student = Student::create($fields);
 
-            // Create token
-            $token = $user->createToken('student_token')->plainTextToken;
+                      // Create token
+  $token = $user->createToken('student_token')->plainTextToken;
 
             return response()->json([
                 'success' => true,

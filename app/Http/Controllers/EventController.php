@@ -63,7 +63,7 @@ class EventController extends Controller
             'meeting_link' => $request->mode == 'online' || $request->mode == 'hybrid' ? $request->meeting_link : null,
             'max_participants' => $request->has('max_participants') ? $request->max_participants : null,
             'registration_deadline' => $request->has('registration_deadline') ? $request->registration_deadline : null,
-            'banner_image' => $request->hasFile('banner_image') ? $request->file('banner_image')->store('event_banners', 'public') : null,
+            'banner_image' => $request->hasFile('banner_image') ? $request->file(key: 'banner_image')->store('event_banners', 'public') : null,
             'is_featured' => $request->is_featured,
             'visibility' => $request->visibility,
         ]);
@@ -84,6 +84,9 @@ class EventController extends Controller
     public function edit(string $id)
     {
         //
+        $event = Event::with('category')->findOrFail($id);
+        $EventCategory = EventCategory::all();
+        return view('admin.Event.edit',compact('event','EventCategory'));
     }
 
     /**
@@ -92,6 +95,40 @@ class EventController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $event = Event::findOrFail($id);
+        $request->validate([
+            'title' =>'required|string|max:255|unique:events,title,'.$event->id,
+            'description' => 'required|string',
+            'event_category_id' => 'required|exists:event_categories,id',
+            'venue' => 'required|string|max:255',
+            'start_datetime' =>'required',
+            'end_datetime' => 'required',
+            'mode' => 'required',
+        ]);
+        
+        $updateData = [
+            'title' =>$request->title,
+            'slug' => Str::slug($request->title),
+            'description' => $request->description,
+            'event_category_id' => $request->event_category_id,
+            'venue' => $request->venue,
+            'start_datetime' => $request->start_datetime,
+            'end_datetime' => $request->end_datetime,
+            'mode' => $request->mode,
+            'meeting_link' => $request->mode == 'online' || $request->mode == 'hybrid' ? $request->meeting_link : null,
+            'max_participants' => $request->has('max_participants') ? $request->max_participants : null,
+            'registration_deadline' => $request->has('registration_deadline') ? $request->registration_deadline : null,
+            'is_featured' => $request->is_featured,
+            'visibility' => $request->visibility,
+        ];
+        
+        // Only update banner_image if a new file is uploaded
+        if ($request->hasFile('banner_image')) {
+            $updateData['banner_image'] = $request->file('banner_image')->store('event_banners', 'public');
+        }
+        
+        $event->update($updateData);
+        return redirect()->route('event.index')->with('success','Event Updated Successfully');
     }
 
     /**
@@ -100,5 +137,8 @@ class EventController extends Controller
     public function destroy(string $id)
     {
         //
+        $event = Event::findOrFail($id);
+        $event->delete();
+        return redirect()->route('event.index')->with('success', 'Event deleted successfully.');
     }
 }

@@ -25,6 +25,7 @@ class Event extends Model
         'visibility',
         'is_featured'
     ];
+
  public function admin()
     {
         return $this->belongsTo(Admin::class, 'organizer_id');
@@ -33,4 +34,13 @@ class Event extends Model
     {
         return $this->belongsTo(EventCategory::class, 'event_category_id');
     }
+    protected $appends = ['banner_image_url'];
+
+public function getBannerImageUrlAttribute()
+{
+    return $this->banner_image
+        ? asset('storage/' . $this->banner_image)
+        : null;
+}
+
 }

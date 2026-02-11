@@ -14,6 +14,8 @@ class EventCategoryController extends Controller
     public function index()
     {
         //
+        $EventCategories = EventCategory::all();
+        return view('admin.eventCategory.index', compact('EventCategories'));
     }
 
     /**
@@ -39,8 +41,7 @@ class EventCategoryController extends Controller
             'slug' => Str::slug($request->name),
             'is_active' => 1
         ]);
-        return $request;
-        // return redirect()->route('admin.eventCategory.index')->with('success','Event Category created successfully');
+        return redirect()->route('event-category.index')->with('success','Event Category created successfully');
     }
 
     /**
@@ -57,6 +58,8 @@ class EventCategoryController extends Controller
     public function edit(string $id)
     {
         //
+        $EventCategory = EventCategory::findOrFail($id);
+        return view('admin.eventCategory.edit', compact('EventCategory'));
     }
 
     /**
@@ -65,6 +68,16 @@ class EventCategoryController extends Controller
     public function update(Request $request, string $id)
     {
         //
+        $EventCategory = EventCategory::findOrFail($id);
+        $request->validate([
+            'name' => 'required|unique:event_categories,name,'.$EventCategory->id
+        ]);
+        $EventCategory->update([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+        ]);
+        return redirect()->route('event-category.index')->with('success','Event Category updated successfully');
+
     }
 
     /**
@@ -73,5 +86,8 @@ class EventCategoryController extends Controller
     public function destroy(string $id)
     {
         //
+            $EventCategory = EventCategory::findOrFail($id);
+            $EventCategory->delete();
+            return redirect()->route('event-category.index')->with('success','Event Category deleted successfully');
     }
 }

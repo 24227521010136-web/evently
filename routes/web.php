@@ -33,6 +33,7 @@ Route::post('/admin/authenticate',[AdminAuthController::class,'authenticateUser'
 
 });
 
+
 // Admin logout
 Route::get('/admin/logout',[AdminAuthController::class,'logout'])->name('admin.Logout');
 
@@ -66,5 +67,6 @@ Route::prefix('admin')->group(function () {
     Route::get('notifications', [AdminController::class, 'Notifications'])->name('admin.notifications');
     Route::get('tables', [AdminController::class, 'Tables'])->name('admin.tables');
 });
+
 
 

@@ -211,7 +211,7 @@
 
     <!-- Main JS -->
     <script src="../assets/js/main.js"></script>
-` <script>
+ <script>
       setTimeout(() => {
         let alert = document.querySelector('.alert');
         if (alert) alert.classList.remove('show');

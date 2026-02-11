@@ -117,12 +117,12 @@
               </ul>
             </li>
              <li class="menu-item">
-                  <a href="{{ route('event.create') }}" class="menu-link">
+                  <a href="{{ route('event.index') }}" class="menu-link">
                     <div data-i18n="Basic">Events</div>
                   </a>
                 </li>
           <li class="menu-item">
-                  <a href="{{ route('event-category.create') }}" class="menu-link">
+                  <a href="{{ route('event-category.index') }}" class="menu-link">
                     <div data-i18n="Basic">Event Category</div>
                   </a>
                 </li>
