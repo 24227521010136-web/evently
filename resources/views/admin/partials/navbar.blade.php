@@ -35,25 +35,37 @@
         <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
           <!-- The green dot icon background appear through the avatar_online class -->
           <div class="avatar  avatar-online">
-            <img src="{{ asset('assets/img/icons/unicons/bell-ring.svg') }}" alt class="w-px-40 h-auto rounded-circle" />
+            <img src="{{ asset('assets/img/icons/unicons/bell-ring.svg') }}" alt
+              class="w-px-40 h-auto rounded-circle" />
           </div>
         </a>
-        <ul class="dropdown-menu dropdown-menu-end">   
-          <li>
-            <a class="dropdown-item" href="#">
-              <i class="bx bx-user me-2"></i>
-              <span class="align-middle">Asher Registered for Tech Fest 2026</span>
-            </a>
-          </li>
-          <li>
-            <div class="dropdown-divider"></div>
-          </li>
-          <li>
-            <a class="dropdown-item" href="#">
-              <i class="bx bx-user me-2"></i>
-              <span class="align-middle">Riva Registered for Interbship & Trainee Course</span>
-            </a>
-          </li>
+        <ul class="dropdown-menu dropdown-menu-end">
+          @foreach ($pendingRegistrations as $notification)
+            <li>
+              <a class="dropdown-item" href="#">
+                <i class="bx bx-user me-2"></i>
+                <span class="align-middle">
+                  {{ $notification->student->name }} has registered for {{ $notification->event->title }}
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+          @endforeach
+          @foreach ($pendingEvents as $notification)
+            <li>
+              <a class="dropdown-item" href="#">
+                <i class="bx bx-calendar me-2"></i>
+                <span class="align-middle">
+                  {{ $notification->title }} Event has been created
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="dropdown-divider"></div>
+            </li>
+          @endforeach
         </ul>
       </li>
       <!-- / Notification icon -->

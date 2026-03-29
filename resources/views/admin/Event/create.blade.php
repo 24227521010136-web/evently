@@ -97,7 +97,7 @@
         <div class="mb-3">
             <label for="html5-datetime-local-input" class="col-md-2 col-form-label"> Event Mode : </label>
 
-            <select name="mode" id="event_mode" class="form-select" required>
+            <select name="mode" id="event_mode" class="form-select">
                 <option value="" selected disabled>Select mode</option>
                 <option value="offline" {{ old('mode') == 'offline' ? 'selected' : '' }}>Offline</option>
                 <option value="online" {{ old('mode') == 'online' ? 'selected' : '' }}>Online</option>

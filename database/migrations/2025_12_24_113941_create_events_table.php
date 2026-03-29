@@ -41,7 +41,6 @@ return new class extends Migration
             $table->string('banner_image')->nullable();
             $table->boolean('is_featured')->default(false);
             $table->enum('visibility', ['public', 'private'])->default('public');
-
             $table->timestamps();
         });
     }
@@ -53,4 +52,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('events');
     }
+   
 };

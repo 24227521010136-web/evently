@@ -47,6 +47,10 @@ class EventController extends Controller
             'start_datetime' =>'required',
             'end_datetime' => 'required',
             'mode' => 'required',
+            'max_participants' => 'required',
+            'registration_deadline' => 'required',
+            'is_featured' => 'required',
+            'visibility' => 'required'
         ]);
         Event::create([
             'title' =>$request->title,
@@ -66,6 +70,7 @@ class EventController extends Controller
             'banner_image' => $request->hasFile('banner_image') ? $request->file(key: 'banner_image')->store('event_banners', 'public') : null,
             'is_featured' => $request->is_featured,
             'visibility' => $request->visibility,
+            'status' => 'approved'
         ]);
         return redirect()->route('event.index')->with('success','Event Created Successfully');
     }

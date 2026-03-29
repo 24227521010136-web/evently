@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Department;
 use Illuminate\Http\Request;
 
 class DepartmentController extends Controller
@@ -12,6 +13,8 @@ class DepartmentController extends Controller
     public function index()
     {
         //
+        $departments = Department::all();
+        return view('admin.departments.index', compact('departments'));
     }
 
     /**
@@ -20,6 +23,7 @@ class DepartmentController extends Controller
     public function create()
     {
         //
+        return view('admin.departments.create');
     }
 
     /**
@@ -28,6 +32,16 @@ class DepartmentController extends Controller
     public function store(Request $request)
     {
         //
+        $request->validate([
+            'name' => 'required'
+        ],
+        [
+            'name.required' => ' DepartmentName is required.'
+        ]);
+        $department = new Department();
+        $department->name = $request->name;
+        $department->save();
+        return redirect()->route('department.index');
     }
 
     /**
@@ -44,6 +58,8 @@ class DepartmentController extends Controller
     public function edit(string $id)
     {
         //
+        $department = Department::findOrFail($id);
+        return view('admin.departments.edit',compact('department'));
     }
 
     /**
@@ -51,7 +67,18 @@ class DepartmentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $department = Department::findOrFail($id);
+        $request->validate([
+            'name' => 'required'
+        ],
+        [
+            'name.required' => ' DepartmentName is required.'
+        ]);
+        $department->update([
+            'name' => $request->name
+        ]);
+        return redirect()->route('department.index');
+        
     }
 
     /**
@@ -60,5 +87,7 @@ class DepartmentController extends Controller
     public function destroy(string $id)
     {
         //
+        Department::findOrFail($id)->delete();
+        return redirect()->back();
     }
 }

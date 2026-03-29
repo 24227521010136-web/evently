@@ -23,7 +23,8 @@ class Event extends Model
         'venue',
         'mode',
         'visibility',
-        'is_featured'
+        'is_featured',
+        'status',
     ];
 
  public function admin()

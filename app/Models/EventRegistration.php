@@ -13,10 +13,28 @@ class EventRegistration extends Model
         'event_id',
         'status'
     ];
-    public function student(){
+   protected static function boot()
+{
+    parent::boot();
+
+    static::creating(function ($registration) {
+        $last = self::whereNotNull('reg_id')
+                    ->orderBy('id', 'desc')
+                    ->first();
+
+        $nextNumber = ($last && $last->reg_id)
+            ? ((int) substr($last->reg_id, -4)) + 1
+            : 1;
+
+        $registration->reg_id = 'EVT-' . str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+    });
+}
+    public function student()
+    {
         return $this->belongsTo(Student::class);
     }
-    public function event(){
+    public function event()
+    {
         return $this->belongsTo(Event::class);
     }
 }

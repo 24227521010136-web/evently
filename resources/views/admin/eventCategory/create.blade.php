@@ -8,6 +8,12 @@
             <label class="form-label" for="basic-default-fullname">Category Name</label>
             <input type="text" class="form-control" id="basic-default-fullname" placeholder="Category" name="name" value="{{ old('name') }}" />
         </div>
+        <br>
+        @error('name')
+                  <small class="text-danger">{{ $message }}</small>
+        @enderror
+        <br>
+        <br>
         <!-- <div class="mb-3">
             <label class="form-label" for="basic-default-company">slug</label>
             <input type="text" class="form-control" id="basic-default-company" placeholder="/event-category" name="slug" />

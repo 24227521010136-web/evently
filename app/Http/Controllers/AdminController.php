@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\EventRegistration;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
     //
+   
     public function cards(){
         return view('admin.temp-components.cards-basic');
     }

@@ -33,6 +33,7 @@
                         <th>banner Image</th>
                         <th>Featured Event</th>
                         <th>Visibility</th>
+                        <th>Status</th>
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -54,6 +55,7 @@
                           <td>@if($event->banner_image)<img src="{{ asset('storage/app/public/event_banners/' . $event->banner_image) }}" alt="Banner Image" style="width: 100px; height: auto;">@else<span class="text-muted">No Image</span>@endif</td>
                           <td>{{ $event->is_featured ? 'Yes' : 'No' }}</td>
                           <td>{{ $event->visibility}}</td>
+                          <td>{{ $event->status }}</td>
                            <td>
                           <div class="dropdown">
                             <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">

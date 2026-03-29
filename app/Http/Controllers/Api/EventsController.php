@@ -13,6 +13,7 @@ class EventsController extends Controller
         // Logic to retrieve and return all events
         $Events = Event::with('category')
             ->where('visibility', 'public')
+            ->where('status', 'approved')
             ->orderBy('start_datetime', 'desc')
             ->get();
         return response()->json([
@@ -26,6 +27,7 @@ class EventsController extends Controller
         $Event = Event::with('category')
             ->where('slug', $slug)
             ->where('visibility', 'public')
+             ->where('status', 'approved')
             ->firstOrFail();
         return response()->json([
             'success' => true,
@@ -36,6 +38,7 @@ class EventsController extends Controller
     {
         $latestEvents = Event::with('category')
             ->where('visibility', 'public')
+             ->where('status', 'approved')
             ->orderBy('created_at', 'desc')
             ->limit(5)
             ->get();
@@ -48,6 +51,7 @@ class EventsController extends Controller
     {
         $featuredEvents = Event::with('category')
         ->where('visibility', 'public')
+         ->where('status', 'approved')
         ->where('is_featured',true)
         ->orderBy('created_at', 'desc')
         ->get();
@@ -60,6 +64,7 @@ class EventsController extends Controller
     {
         $trendingEvents = Event::with('category')
             ->where('visibility', 'public')
+             ->where('status', 'approved')
             ->orderBy('created_at', 'desc')
             ->limit(5)
             ->get();
