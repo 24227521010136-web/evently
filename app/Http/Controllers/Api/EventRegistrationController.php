@@ -26,25 +26,31 @@ class EventRegistrationController extends Controller
          //
         $fields = $request->validate([
             'event_id' => 'required|exists:events,id',
-            'student_id' => 'required|exists:students,id',
         ]);
-        // create record in EventRegistration table
-        
-        // check if the user has already registered for the event
-        $registeredUser = EventRegistration::where('event_id',$fields['event_id'])
-        ->where('student_id',$fields['student_id'])->exists();
-        if($registeredUser){
+
+        $studentId = Auth::id();
+
+        $alreadyRegistered = EventRegistration::where('event_id', $fields['event_id'])
+            ->where('student_id', $studentId)
+            ->exists();
+
+        if ($alreadyRegistered) {
             return response()->json([
                 'success' => false,
                 'message' => 'You have already registered for this event!'
-                ],422);
-            }
-        $registration = EventRegistration::create($fields);
+            ], 422);
+        }
+
+        $registration = EventRegistration::create([
+            'event_id' => $fields['event_id'],
+            'student_id' => $studentId,
+        ]);
+
         return response()->json([
-            'success'=> true,
+            'success' => true,
             'message' => 'Event Registration Successful',
             'data' => $registration
-        ],201);
+        ], 201);
     }
  
     // View My Registrations API
@@ -82,18 +88,26 @@ class EventRegistrationController extends Controller
     // Cancel Registration API
     public function destroy(string $id)
     {
-        //
-        $Registration = EventRegistration::find($id);
-        if($Registration){
-            $Registration->delete();
+        $registration = EventRegistration::find($id);
+
+        if (!$registration) {
             return response()->json([
-                'success' => true,
-                'message' => 'Registration Cancelled Successfully'
-            ],200);
+                'success' => false,
+                'message' => 'Registration Not Found'
+            ], 404);
         }
+
+        if ($registration->student_id !== Auth::id()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized'
+            ], 403);
+        }
+
+        $registration->delete();
         return response()->json([
-            'success' => false,
-            'message' => 'Registration Not Found'
-        ],404);
+            'success' => true,
+            'message' => 'Registration Cancelled Successfully'
+        ], 200);
     }
 }

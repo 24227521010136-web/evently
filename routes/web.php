@@ -22,6 +22,7 @@ Route::middleware(['admin.auth'])->group(function(){
 Route::get('/dashboard', function () {
     return view(view: 'admin.partials.dashboard');
 })->name('dashboard');
+
 // Event crud Routes
 Route::resource('event',EventController::class);
 // Event Category Crud  Routes
@@ -68,9 +69,6 @@ Route::prefix('admin')->group(function () {
     Route::get('notifications', [AdminController::class, 'Notifications'])->name('admin.notifications');
     Route::get('tables', [AdminController::class, 'Tables'])->name('admin.tables');
 });
-
-
-
 
 
 });

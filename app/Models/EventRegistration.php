@@ -37,4 +37,12 @@ class EventRegistration extends Model
     {
         return $this->belongsTo(Event::class);
     }
+    public  function hasAttended()
+    {
+        return $this->hasOne(Attendance::class, 'registration_id');
+    }
+    public  function certificate()
+    {
+        return $this->hasOne(Certificate::class, 'registration_id');
+    }
 }
