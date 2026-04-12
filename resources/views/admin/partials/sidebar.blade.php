@@ -127,6 +127,11 @@
                     <div data-i18n="Basic">Student Registrations</div>
                   </a>
                 </li> 
+                 <li class="menu-item">
+                  <a href="{{ route('faculty.index') }}" class="menu-link">
+                    <div data-i18n="Basic">Faculty</div>
+                  </a>
+                </li> 
                 
                 <li class="menu-item">
                   <a href="{{ route('notifications') }}" class="menu-link">

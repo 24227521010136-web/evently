@@ -7,6 +7,7 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EventCategoryController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventRegistrationController;
+use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\NotificationController;
 use App\Mail\TestStudentMail;
 use App\Models\EventRegistration;
@@ -53,6 +54,9 @@ Route::delete('/departments/delete/{id?}',[DepartmentController::class,'destroy'
 
 // student Registrations
 Route::get('/student-registrations',[EventRegistrationController::class,'RegisteredStudents'])->name('student-registrations.index');
+
+// Faculty Routes
+Route::get('/faculty',[FacultyController::class,'index'])->name('faculty.index');
 
 // Reusable template components
 Route::prefix('admin')->group(function () {
